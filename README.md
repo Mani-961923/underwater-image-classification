@@ -1,8 +1,36 @@
 # CLAHE-Enhanced Underwater Image Classification Using Ensemble Deep Learning
 
-M.Tech project (Data Science and Engineering, NIT Agartala).
+**Manikanta Reddy Kristipati** · M.Tech project, Data Science and Engineering, NIT Agartala
+
+> **At a glance**
+> - **92.80% accuracy on AQUA20** (20 classes): 2.1 points above the best published result and 4.3 points above a standard soft-voting baseline.
+> - **Found train–test leakage in public benchmarks:** 7.1% of AQUA20 test images have a near-duplicate in training; a random Fish4Knowledge split puts 79.1% of test images in video tracks seen during training.
+> - **Rare classes and confidence:** rare-class recall 0.527 → 0.744; calibration error (ECE) ≈ 0.10 → 0.021.
+> - **Tested properly:** 3 random seeds, McNemar tests and bootstrap confidence intervals.
+>
+> **Tech stack:** Python · PyTorch · timm · OpenCV · scikit-learn · SciPy · Grad-CAM · Gradio · Kaggle (2× NVIDIA T4)
+
+![Original vs CLAHE on the L channel vs CLAHE on RGB](figures/clahe_comparison.jpg)
+*AQUA20 examples. Top: original. Middle: CLAHE on the lightness channel of CIELAB (used here). Bottom: CLAHE on each RGB channel, which distorts colours.*
 
 A leak-free, statistically tested pipeline for underwater image classification on three benchmarks: **AQUA20**, **Fish4Knowledge (F4K)** and **PlanktonSet**. It combines CLAHE preprocessing, an improved transfer-learning recipe, modern backbones and a **calibrated weighted ensemble**, and explains its predictions with Grad-CAM.
+
+## Pipeline
+
+```mermaid
+flowchart LR
+    A[Underwater image] --> B[Resize 256×256]
+    B --> C[Original image]
+    B --> D[CLAHE on L channel<br/>CIELAB]
+    C --> E[6 backbones × 3 seeds<br/>ResNet-18/50, DenseNet-121,<br/>ViT-B/16, ConvNeXt-S, EVA-02-B]
+    D --> F[6 backbones × 3 seeds<br/>same networks]
+    E --> G[Temperature scaling]
+    F --> H[Temperature scaling]
+    G --> I[Weighted voting / stacking<br/>selected on validation]
+    H --> I
+    I --> J[Class + calibrated confidence]
+    I -.-> K[Grad-CAM explanation]
+```
 
 ## Headline results
 
@@ -100,15 +128,28 @@ Training notebooks are committed with *Save & Run All*. Each run saves `best.pt`
 
 ## Datasets
 
+![One example image per AQUA20 class](figures/aqua20_samples_per_class.jpg)
+*One example of each of the 20 AQUA20 classes.*
+
 - **AQUA20:** Hugging Face `taufiktrf/AQUA20` (8,171 images, 20 classes).
 - **Fish4Knowledge:** `fishRecognition_GT.tar` from the University of Edinburgh F4K ground-truth page (27,370 images, 23 species).
 - **PlanktonSet 1.0:** labelled training set of the Kaggle *National Data Science Bowl* competition (`datasciencebowl`, 30,336 images, 121 classes).
 
 The datasets and trained weights are not included in this repository because of their size and licences.
 
+## Quick start
+
+```bash
+git clone https://github.com/Mani-961923/underwater-image-classification.git
+cd underwater-image-classification
+pip install -r requirements.txt
+```
+
+The code is written as Kaggle notebook cells. To reproduce, create the notebooks in the order of the table above, paste the corresponding file into each cell, attach the listed inputs and run *Save & Run All*. Pretrained backbones are downloaded automatically from `torchvision` and `timm`; the first notebook downloads AQUA20 from Hugging Face.
+
 ## Requirements
 
-See `requirements.txt`. Pretrained backbones come from `torchvision` and `timm`.
+See `requirements.txt` (PyTorch, torchvision, timm, OpenCV, scikit-learn, scikit-image, ImageHash, pytorch-grad-cam, Gradio).
 
 ## References
 
@@ -119,3 +160,25 @@ See `requirements.txt`. Pretrained backbones come from `torchvision` and `timm`.
 - Fang et al., *EVA-02: A Visual Representation for Neon Genesis*, 2023.
 - Dosovitskiy et al., *An Image is Worth 16x16 Words*, ICLR 2021 (ViT).
 - He et al., *Deep Residual Learning*, CVPR 2016; Huang et al., *Densely Connected Convolutional Networks*, CVPR 2017.
+
+## Citation
+
+A conference paper based on this work is in preparation. Until then, please cite the project as:
+
+```bibtex
+@misc{kristipati2026underwater,
+  author       = {Manikanta Reddy Kristipati},
+  title        = {{CLAHE}-Enhanced Underwater Image Classification Using Ensemble Deep Learning},
+  howpublished = {M.Tech project, National Institute of Technology Agartala},
+  year         = {2026},
+  url          = {https://github.com/Mani-961923/underwater-image-classification}
+}
+```
+
+## Author
+
+**Manikanta Reddy Kristipati**, M.Tech Data Science and Engineering, National Institute of Technology Agartala.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE). The datasets (AQUA20, Fish4Knowledge, PlanktonSet) are **not** included and remain under their own licences and terms of use.
