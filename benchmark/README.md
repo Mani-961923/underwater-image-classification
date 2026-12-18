@@ -15,6 +15,9 @@ Code for the benchmark study (manuscript in preparation). It tests whether under
 
 Each is compared with the raw (unenhanced) images.
 
+![Raw image and five enhanced versions for four AQUA20 test images](images/six_versions.jpg)
+*Four clean-test AQUA20 images as the classifiers see them: raw and enhanced by CLAHE, MLLE, Semi-UIR, SS-UIE and CCL-Net (U-shape Transformer was run on F4K only).*
+
 ## What is compared
 
 | | |
@@ -33,6 +36,17 @@ Each is compared with the raw (unenhanced) images.
 - On F4K, image-level statistics turned 1 significant contrast into 7; group-aware inference is necessary for video-derived data.
 - Including training-seed variability doubled the uncertainty for the fine-tuned CNNs; gains above about 3 points are excluded for every backbone except ResNet-50 and EVA-02-B (up to about 4 points).
 - Grad-CAM: for ResNet-50, training on SS-UIE images moved the attention maps no more than retraining with another seed did.
+
+## Figures
+
+![Change in AQUA20 macro-F1 for each enhancer and backbone](images/aqua20_effects.png)
+*AQUA20: change in clean-test macro-F1 (points) versus raw images, with 95% cluster-bootstrap confidence intervals. Filled marker = significant after Holm correction (only SS-UIE on ResNet-18, a loss).*
+
+![Number of significant contrasts under four test protocols](images/protocol_effects.png)
+*Test protocol matters: on video-derived F4K, image-level statistics (P2, P3) turn 1 significant contrast into 7.*
+
+![Grad-CAM for raw and SS-UIE models](images/gradcam.jpg)
+*Grad-CAM for the true class: raw-trained model on the raw image versus SS-UIE-trained model on the SS-UIE image, for ResNet-50, ConvNeXt-S and the DINOv3 probe (✓ correct, ✗ wrong).*
 
 ## Layout
 

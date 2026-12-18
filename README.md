@@ -14,6 +14,8 @@
 *AQUA20 examples. Top: original. Middle: CLAHE on the lightness channel of CIELAB (used here). Bottom: CLAHE on each RGB channel, which distorts colours.*
 
 > **New: enhancement benchmark.** The [`benchmark/`](benchmark/) folder holds the code for a follow-up study that tests whether underwater image enhancement helps species classification, with six enhancers (**CLAHE, MLLE, Semi-UIR, SS-UIE, CCL-Net and U-shape Transformer**), foundation-model backbones and group-aware statistics.
+>
+> ![Raw and five enhanced versions](benchmark/images/six_versions.jpg)
 
 A leak-free, statistically tested pipeline for underwater image classification on three benchmarks: **AQUA20**, **Fish4Knowledge (F4K)** and **PlanktonSet**. It combines CLAHE preprocessing, an improved transfer-learning recipe, modern backbones and a **calibrated weighted ensemble**, and explains its predictions with Grad-CAM.
 
