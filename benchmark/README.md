@@ -2,6 +2,19 @@
 
 Code for the benchmark study (manuscript in preparation). It tests whether underwater image enhancement used as pre-processing improves species classification. Six enhancers are crossed with six backbone conditions, from ResNets to a frozen and a LoRA-adapted DINOv3 model, under a leak-free, group-aware evaluation protocol.
 
+## The six enhancers
+
+| # | Enhancer | Used on |
+|---|---|---|
+| 1 | CLAHE (on the lightness channel of CIELAB, as in the original project) | AQUA20, F4K |
+| 2 | MLLE | AQUA20, F4K |
+| 3 | Semi-UIR | AQUA20, F4K |
+| 4 | SS-UIE | AQUA20, F4K |
+| 5 | CCL-Net | AQUA20, F4K |
+| 6 | U-shape Transformer | F4K only |
+
+Each is compared with the raw (unenhanced) images.
+
 ## What is compared
 
 | | |
